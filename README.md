@@ -1,6 +1,6 @@
 # Dario Lovaković
 
-I lead engineering at Graia. Two of us run three AI products in production.
+I lead an engineering team at Graia. Two of us run three AI products in production.
 
 ## What we ship
 
