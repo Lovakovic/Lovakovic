@@ -1,27 +1,45 @@
-# 👋 Hey there, I'm Dario!
+# Dario Lovaković
 
-Crafting autonomous AI agents by day, breaking boundaries between human intent and machine execution by night. Soon-to-be MSc in Information Security & Digital Forensics, but my real passion? Making AI do the heavy lifting in our daily digital lives.
+I lead engineering at Graia. Two of us run three AI products in production.
 
-## 🤖 What I Build
+## What we ship
 
-I specialize in creating autonomous AI agents and practical AI-powered tools. Currently all-in on:
+**Scribe**, a quality platform for contact centers. It pulls calls, email and chat straight
+out of CCaaS platforms, transcribes them on our own pipeline with audio preprocessing, and
+scores them against quality indicators each tenant defines: scale types, weights,
+contribution modes, and routing rules that send incoming traffic to the right domain
+automatically. It came to us as a proof of concept in March 2026, which is where the idea
+was proven. Since then: domains as first-class containers, per-tenant API key custody, data
+retention and PII deletion, recording sampling for cost control, super-admin limits and
+throttling, a documented public API, empathy assessment, agent comparison analytics. 142
+database migrations later, the UI is in 9 languages and the AI evaluation output in about
+20. It runs on Azure (Container Apps, VNet-only Postgres, Key Vault) behind a 10-stage
+CI/CD pipeline we built ourselves, and went horizontally scalable across an 11-phase
+multi-replica refactor. The migration to Azure was a zero-incident cutover.
 
-- **[Yappling.com](https://yappling.com)**: A real-time AI call center platform that's changing how businesses handle phone communications. Built on OpenAI's Realtime API + Twilio, it lets you create AI voice agents that actually sound human and handle real conversations. From customer service to appointment scheduling, these bots work 24/7 without coffee breaks. You can check it out, register, and start building your own AI call center at [yappling.com](https://yappling.com)!
+**Yappling**, real-time AI voice agents over telephony and the web. Inbound and outbound
+calls, a website widget, live transcripts, multi-tenant, sub-200ms audio path. OpenAI
+Realtime and Gemini Live behind one provider layer, Twilio, Vonage and SIP/FreeSWITCH
+underneath. In production on GCP.
 
-## 🏆 Past Adventures
+**Mia**, a pre-sales analyst. It listens to real sales meetings (transcription and
+diarization, multilingual), researches prospects on the web, parses RFP documents and
+generates finished decks. Idea to production February to June 2026, live on Azure since
+April.
 
-- **axiom**: I built my own Claude Code agent before Anthropic made it official - a high-autonomy CLI that turned natural language into system commands. No guardrails, maximum power. Pretty innovative, right? But turns out competing with an entire company solo is... ambitious. Had to retire it, but the lessons learned were invaluable!
+No dedicated DevOps on any of it, so architecture, planning, code, review, CI/CD, cloud
+infrastructure and production operations are all ours. Zero production incidents across the
+three. All of it still moving.
 
-## 🛠️ Tech Arsenal
+## Before that
 
-- **Backend**: Node.js & NestJS - Because JavaScript on steroids is still king
-- **Frontend**: React - Building interfaces that don't suck
-- **Real-time Communication**: WebSockets, Socket.IO, Twilio integration
-- **AI Integration**: OpenAI Realtime API, turning powerful language models into practical tools
-- **Infrastructure**: Docker, Google Cloud Platform, making things actually scale
+**axiom**, a high-autonomy CLI that turned natural language into shell commands. I built it
+before Anthropic shipped Claude Code and retired it once they did. Right idea, wrong
+headcount.
 
-## 💡 What I'm About
+## Stack
 
-I'm all about that sweet spot where AI meets everyday utility. While my academic papers say "Digital Forensics", my heart beats for creating AI agents that make our digital lives smoother. I build tools that bridge the gap between "wouldn't it be cool if..." and "holy shit, it actually works!"
+TypeScript throughout. NestJS and Node, React, Postgres. WebSockets for real-time audio,
+FreeSWITCH and SIP for telephony. Azure and GCP, Docker.
 
-Want to see AI do more than just chat? Check out [Yappling](https://yappling.com) or explore my repos - especially if you're into autonomous agents or making AI actually useful in the real world! 🚀
+MSc in Information Security and Digital Forensics.
