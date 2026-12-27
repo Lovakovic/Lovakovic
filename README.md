@@ -1,45 +1,47 @@
 # Dario Lovaković
 
-I lead an engineering team at Graia. Two of us run three AI products in production.
+I lead an engineering team at Graia. We build AI that picks up the phone, listens to what goes on in a contact center, and does the homework before a sales meeting.
 
-## What we ship
+<p align="center">
+  <picture>
+    <source media="(max-width: 1011px) and (prefers-color-scheme: dark)" srcset="./assets/call-phone-dark.svg">
+    <source media="(max-width: 1011px)" srcset="./assets/call-phone.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/call-dark.svg">
+    <img src="./assets/call.svg" alt="A phone call to a voice agent. The caller's voice goes over the phone line, through Yappling, to a speech model, and the answer comes back the same way.">
+  </picture>
+</p>
 
-**Scribe**, a quality platform for contact centers. It pulls calls, email and chat straight
-out of CCaaS platforms, transcribes them on our own pipeline with audio preprocessing, and
-scores them against quality indicators each tenant defines: scale types, weights,
-contribution modes, and routing rules that send incoming traffic to the right domain
-automatically. It came to us as a proof of concept in March 2026, which is where the idea
-was proven. Since then: domains as first-class containers, per-tenant API key custody, data
-retention and PII deletion, recording sampling for cost control, super-admin limits and
-throttling, a documented public API, empathy assessment, agent comparison analytics. 142
-database migrations later, the UI is in 9 languages and the AI evaluation output in about
-20. It runs on Azure (Container Apps, VNet-only Postgres, Key Vault) behind a 10-stage
-CI/CD pipeline we built ourselves, and went horizontally scalable across an 11-phase
-multi-replica refactor. The migration to Azure was a zero-incident cutover.
+**Yappling** is the one in the picture: voice agents that answer calls and make them, on the phone and on the web, in real time.
 
-**Yappling**, real-time AI voice agents over telephony and the web. Inbound and outbound
-calls, a website widget, live transcripts, multi-tenant, sub-200ms audio path. OpenAI
-Realtime and Gemini Live behind one provider layer, Twilio, Vonage and SIP/FreeSWITCH
-underneath. In production on GCP.
+**Scribe** is a quality platform for contact centers. It takes in calls, emails and chats, transcribes the calls, and scores all of it against what each customer has decided good looks like.
 
-**Mia**, a pre-sales analyst. It listens to real sales meetings (transcription and
-diarization, multilingual), researches prospects on the web, parses RFP documents and
-generates finished decks. Idea to production February to June 2026, live on Azure since
-April.
+**Mia** is a pre-sales analyst. It listens to sales meetings, researches the prospect, reads the RFP and makes the deck.
 
-No dedicated DevOps on any of it, so architecture, planning, code, review, CI/CD, cloud
-infrastructure and production operations are all ours. Zero production incidents across the
-three. All of it still moving.
+All three are in production, and all three are still moving.
 
-## Before that
+### Something of my own
 
-**axiom**, a high-autonomy CLI that turned natural language into shell commands. I built it
-before Anthropic shipped Claude Code and retired it once they did. Right idea, wrong
-headcount.
+I'm also working on making the whole software development cycle scale, the way the cloud did it for servers. Still private.
 
-## Stack
+<p align="center">
+  <picture>
+    <source media="(max-width: 1011px) and (prefers-color-scheme: dark)" srcset="./assets/next-phone-dark.svg">
+    <source media="(max-width: 1011px)" srcset="./assets/next-phone.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/next-dark.svg">
+    <img src="./assets/next.svg" alt="A row of single marks grows into a wave and breaks off, unfinished.">
+  </picture>
+</p>
 
-TypeScript throughout. NestJS and Node, React, Postgres. WebSockets for real-time audio,
-FreeSWITCH and SIP for telephony. Azure and GCP, Docker.
+### Out in the open
+
+Most of my work is in private projects. What you can look at:
+
+- **Telephony fixes.** When I hit a bug in the open source underneath a voice agent, I send the fix upstream: [FreeSWITCH](https://github.com/signalwire/freeswitch/pulls?q=is%3Apr+author%3ALovakovic), [esl-lite](https://github.com/shimaore/esl-lite/pulls?q=is%3Apr+author%3ALovakovic), [node-libsamplerate](https://github.com/audiocodes/node-libsamplerate/pulls?q=is%3Apr+author%3ALovakovic).
+- **[axiom](https://github.com/Lovakovic/axiom)**, a CLI that turned plain language into shell commands. I built it before Anthropic shipped Claude Code and retired it once they did. Right idea, wrong headcount.
+- **[AutoVol](https://github.com/Lovakovic/AutoVol)**, my master's thesis: an AI agent that works through a memory dump with Volatility 3 and writes the report.
+
+### Mostly with
+
+TypeScript, NestJS, React and Postgres. WebSockets for live audio, FreeSWITCH and SIP for the phone side. Docker, Azure and GCP.
 
 MSc in Information Security and Digital Forensics.
